@@ -1,0 +1,127 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-greenroom-deep: #0A5C3A;
+  --color-greenroom-brand: #12A150;
+  --color-greenroom-fresh: #34D27B;
+  --color-greenroom-mint: #A7F3D0;
+  --color-greenroom-bg: #F4FBF7;
+  --color-greenroom-ink: #06281B;
+}
+
+:root {
+  --gr-canvas: #F4FBF7;
+  --gr-surface: #FFFFFF;
+  --gr-surface-muted: #EFF9F3;
+  --gr-text: #06281B;
+  --gr-text-muted: #3C5F4F;
+  --gr-border: rgba(10, 92, 58, 0.14);
+}
+
+.dark {
+  --gr-canvas: #04150E;
+  --gr-surface: #092217;
+  --gr-surface-muted: #0D2D1F;
+  --gr-text: #ECFDF5;
+  --gr-text-muted: #86BFA3;
+  --gr-border: rgba(52, 210, 123, 0.18);
+}
+
+@layer base {
+  html, body {
+    font-family: var(--font-sans);
+    background-color: var(--gr-canvas);
+    color: var(--gr-text);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes green-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-green {
+  background: linear-gradient(
+    90deg,
+    #E6F7EE 0%,
+    #A7F3D0 45%,
+    #E6F7EE 90%
+  );
+  background-size: 200% 100%;
+  animation: green-shimmer 1.6s ease-in-out infinite;
+}
+
+.dark .skeleton-green {
+  background: linear-gradient(
+    90deg,
+    #0D2D1F 0%,
+    #144630 45%,
+    #0D2D1F 90%
+  );
+  background-size: 200% 100%;
+}
+
+@keyframes role-wave-sweep {
+  0% {
+    transform: translateX(-100%) skewX(-12deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateX(200%) skewX(-12deg);
+    opacity: 0;
+  }
+}
+
+.role-wave-overlay {
+  animation: role-wave-sweep 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes card-trail-flash {
+  0% {
+    box-shadow: 0 0 0 0 rgba(52, 210, 123, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 12px rgba(52, 210, 123, 0);
+  }
+}
+
+.card-trail-pulse {
+  animation: card-trail-flash 0.75s ease-out;
+}
+
+/* Compact density overrides */
+.density-compact table th,
+.density-compact table td {
+  padding-top: 0.375rem !important;
+  padding-bottom: 0.375rem !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-green,
+  .role-wave-overlay,
+  .card-trail-pulse {
+    animation: none !important;
+  }
+}

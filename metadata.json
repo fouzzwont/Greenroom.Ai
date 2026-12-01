@@ -1,0 +1,5 @@
+{
+  "name": "Pocket Aces AI Operating Layer",
+  "description": "Internal AI operating layer for Pocket Aces studio operations: ERP data cleanup, permission-gated knowledge RAG, automated P&L and content reporting, creator payout workflows, and content studio ideation.",
+  "requestFramePermissions": []
+}
